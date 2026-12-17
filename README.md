@@ -6,6 +6,12 @@ Manabu (学ぶ) é uma palavra japonesa que significa "aprender". O projeto tem 
 
 A proposta surgiu da vontade de desenvolver uma alternativa web a aplicativos de acompanhamento de estudos, priorizando praticidade, desempenho e uma experiência simples de utilizar.
 
+## Status do projeto
+
+O Manabu está em desenvolvimento. Atualmente, o foco está na construção da estrutura do backend e na configuração inicial do servidor.
+
+Novas funcionalidades serão implementadas gradualmente.
+
 ## Objetivos
 
 - Organizar atividades e matérias de estudo.
@@ -14,7 +20,7 @@ A proposta surgiu da vontade de desenvolver uma alternativa web a aplicativos de
 - Visualizar estatísticas e histórico de produtividade.
 - Oferecer uma experiência acessível diretamente pelo navegador.
 
-## 🚀 Funcionalidades planejadas
+## Funcionalidades planejadas
 
 - [ ] Cadastro e autenticação de usuários.
 - [ ] Gerenciamento de atividades de estudo.
@@ -23,7 +29,7 @@ A proposta surgiu da vontade de desenvolver uma alternativa web a aplicativos de
 - [ ] Dashboard com estatísticas de produtividade.
 - [ ] Grupos de estudo e funcionalidades sociais (versões futuras).
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 **Backend**
 - Node.js
@@ -41,7 +47,7 @@ A proposta surgiu da vontade de desenvolver uma alternativa web a aplicativos de
 - Git e GitHub
 - npm
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 ```text
 Manabu/
@@ -64,13 +70,7 @@ Manabu/
 └── package-lock.json
 ```
 
-## Status do projeto
-
-O Manabu está em desenvolvimento. Atualmente, o foco está na construção da estrutura do backend e na configuração inicial do servidor.
-
-Novas funcionalidades serão implementadas gradualmente.
-
-## 👨‍💻 Autor
+## Autor
 
 Desenvolvido por [Matheus Almeida](https://github.com/MatheusAlmeida-Oliveira), estudante de Engenharia de Software na Universidade Federal do Ceará (UFC).
 

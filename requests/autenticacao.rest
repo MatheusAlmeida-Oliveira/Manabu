@@ -1,0 +1,11 @@
+@baseURL = http://localhost:3000
+
+### testar metodo post usado na hora de resgistrar usuario
+POST {{baseURL}}/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Matheus",
+    "email": "matheus@gmail.com",
+    "password": "senhateste123"
+}

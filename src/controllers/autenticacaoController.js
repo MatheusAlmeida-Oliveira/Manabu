@@ -4,8 +4,8 @@ async function register(req, res) {
   
     const {name, email, password} = req.body;
 
-    if (!name | !email | !password) {
-        res.status(400).json({message: "Informações não preenchidas corretamente."});
+    if (!name || !email || !password) {
+        return res.status(400).json({message: "Informações não preenchidas corretamente."});
     };
 
     try {
@@ -14,7 +14,7 @@ async function register(req, res) {
     }
     catch (error) {
         if (error.message === 'Este e-mail já está cadastrado.' || error.code === 'ER_DUP_ENTRY') {
-            return res.status(409).json({messsage: 'Este e-mail já está cadastrado.'});
+            return res.status(409).json({message: 'Este e-mail já está cadastrado.'});
         }
 
         console.error('Erro ao cadastrar usuário:', error);
@@ -22,4 +22,28 @@ async function register(req, res) {
     }
 };
 
-module.exports = {register};
+async function login(req, res) {
+    
+    const {email, password} = req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({message: "Informações não preenchidas corretamente"});
+    };
+
+    try {
+        const userId = await autenticacao.login(email, password);
+        return res.status(200).json({message: "Login realizado com sucesso!", userId});
+    }
+
+    catch (error) {
+
+        if (error.message === 'Informações inválidas. Por favor, insira os dados corretamente.') {
+            return res.status(401).json({message: "Acesso não autorizado. Por favor, insira os dados corretamente."});
+        }
+
+        console.error('Erro ao fazer login do usuário:', error);
+        return res.status(500).json({message: 'Erro interno ao tentar realizar login.'});
+    }
+}
+
+module.exports = {register, login};

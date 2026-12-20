@@ -33,8 +33,6 @@ async function login(req, res) {
 
     try {
         const userId = await autenticacao.login(email, password);
-        console.log('JWT_SECRET no controller:', !!process.env.JWT_SECRET);
-    console.log('JWT_EXPIRES_IN:', process.env.JWT_EXPIRES_IN);
         const token = jwt.sign({userId}, process.env.JWT_SECRET, {expiresIn: process.env.JWT_EXPIRES_IN});
 
         res.cookie('token', token, {

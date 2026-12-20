@@ -16,4 +16,20 @@ async function register(nome, email, senha) {
     return userId;
 };
 
-module.exports = {register};
+async function login(email, senha) {
+    const user = await userModel.findByEmail(email);
+
+    if(!user) {
+        throw new Error('Informações inválidas. Por favor, insira os dados corretamente.');
+    }
+
+    const passwordMatch = await bcrypt.compare(senha, user.password_hash);
+
+    if (!passwordMatch) {
+        throw new Error('Informações inválidas. Por favor, insira os dados corretamente.');
+    }
+
+    return user.id;
+}
+
+module.exports = {register, login};

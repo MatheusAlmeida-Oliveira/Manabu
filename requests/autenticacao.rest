@@ -35,3 +35,6 @@ Content-Type: application/json
 {
     "name": "Matemática"
 }
+
+### listar todas as atividades
+GET {{baseURL}}/api/activities

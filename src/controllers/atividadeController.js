@@ -5,7 +5,7 @@ async function createActivity(req, res) {
     const { name } = req.body;
     const userId = req.user.userId;
 
-    if (!userId || !name) {
+    if (!name || !name.trim()) {
        return res.status(400).json({message: "Informações não preenchidas corretamente"});
     }
 
@@ -21,5 +21,19 @@ async function createActivity(req, res) {
 
 }
 
-module.exports = { createActivity };
+async function getAllActivities(req, res) {
+    const userId = req.user.userId;
+
+    try {
+        const activities = await atividadeService.getAllActivities(userId);
+        return res.status(200).json({message: "Listagem de atividades feitas com sucesso!", activities});
+    }
+
+    catch (error) {
+        console.error("Erro ao listar as atividades: ", error);
+        return res.status(500).json({message: 'Erro interno ao listar atividades.'});
+    }
+}
+
+module.exports = { createActivity, getAllActivities };
 

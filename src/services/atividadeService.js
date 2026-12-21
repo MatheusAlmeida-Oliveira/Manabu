@@ -11,4 +11,10 @@ async function createActivity(userId, name) {
     return activityId;
 }
 
-module.exports = { createActivity };
+async function getAllActivities(userId) {
+    
+    const activities = await atividadeModel.getAllActivities(userId);
+    return activities;
+}
+
+module.exports = { createActivity, getAllActivities };

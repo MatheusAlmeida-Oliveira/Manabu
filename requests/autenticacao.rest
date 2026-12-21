@@ -11,10 +11,16 @@ Content-Type: application/json
 }
 
 ### testar metodo login post
-POST http://localhost:3000/api/auth/login
+POST {{baseURL}}/api/auth/login
 Content-Type: application/json
 
 {
     "email": "matheus@gmail.com",
     "password": "senhateste123"
 }
+
+### testar middleware de autenticacao
+GET {{baseURL}}/api/test/protected
+
+### Acesso sem autenticação
+GET http://127.0.0.1:3000/api/test/protected

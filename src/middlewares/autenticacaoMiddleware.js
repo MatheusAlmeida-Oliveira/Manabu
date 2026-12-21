@@ -21,4 +21,4 @@ function autenticacaoMiddleware(req, res, next) {
    
 }
 
-module.exports = {autenticacaoMiddleware};
+module.exports = autenticacaoMiddleware;

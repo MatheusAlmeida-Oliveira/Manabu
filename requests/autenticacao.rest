@@ -1,3 +1,6 @@
+
+// aviso: esses testes são feitos utilizando a extensão do VsCode chamada
+// REST Client.
 @baseURL = http://localhost:3000
 
 ### testar metodo post usado na hora de resgistrar usuario
@@ -19,8 +22,16 @@ Content-Type: application/json
     "password": "senhateste123"
 }
 
-### testar middleware de autenticacao
+### testar middleware de autenticacao (logado)
 GET {{baseURL}}/api/test/protected
 
-### Acesso sem autenticação
+### testar middleware de autenticacao (deslogado)
 GET http://127.0.0.1:3000/api/test/protected
+
+### criar atividade
+POST {{baseURL}}/api/activities/create
+Content-Type: application/json
+
+{
+    "name": "Matemática"
+}

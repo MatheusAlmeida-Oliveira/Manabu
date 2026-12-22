@@ -8,9 +8,9 @@ POST {{baseURL}}/api/auth/register
 Content-Type: application/json
 
 {
-    "name": "Matheus",
-    "email": "matheus@gmail.com",
-    "password": "senhateste123"
+    "name": "João",
+    "email": "joao@gmail.com",
+    "password": "123456"
 }
 
 ### testar metodo login post
@@ -18,8 +18,8 @@ POST {{baseURL}}/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "matheus@gmail.com",
-    "password": "senhateste123"
+    "email": "joao@gmail.com",
+    "password": "123456"
 }
 
 ### testar middleware de autenticacao (logado)
@@ -38,3 +38,20 @@ Content-Type: application/json
 
 ### listar todas as atividades
 GET {{baseURL}}/api/activities
+
+### atualizar atividade
+PUT {{baseURL}}/api/activities/update
+Content-Type: application/json
+
+{
+    "activityId": "2",
+    "name": "História"
+}
+
+### excluir atividades
+DELETE {{baseURL}}/api/activities/delete
+Content-Type: application/json
+
+{
+    "activityId": "1"
+}

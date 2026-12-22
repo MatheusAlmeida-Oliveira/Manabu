@@ -11,4 +11,16 @@ async function createActivity(userId, name) {
     return result.insertId;
 }
 
-module.exports = { createActivity, getAllActivities };
+async function updateActivity(activityId, userId, name) {
+    
+    const [result] = await db.execute("UPDATE activities SET name=? WHERE id=? AND user_id=?", [name, activityId, userId]);
+    return result.affectedRows;
+}
+
+async function deleteActivity(activityId, userId) {
+    
+    const [result] = await db.execute("DELETE FROM activities WHERE id=? AND user_id=?", [activityId, userId]);
+    return result.affectedRows;
+}
+
+module.exports = { createActivity, getAllActivities, updateActivity, deleteActivity };

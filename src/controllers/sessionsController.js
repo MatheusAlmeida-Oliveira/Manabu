@@ -1,0 +1,66 @@
+const sessionService = require('../services/sessionsService');
+
+async function getActiveStudySession(req, res) {
+
+    const userId = req.user.userId;
+
+    try {
+
+        const activeSession = await sessionService.getActiveStudySession(userId);
+        return res.status(200).json({message: activeSession ? "Sessão ativa do usuário: " : "Nenhuma sessão ativa do usuário.", activeSession});
+    }
+
+    catch (error) {
+
+        console.error("Erro ao obter sessão ativa: ", error);
+        return res.status(500).json({message: "Erro interno ao obter sessão ativa do usuário."});
+    }
+    
+}
+
+async function startSession(req, res) {
+    
+    const userId = req.user.userId;
+    const {activityId} = req.body;
+
+    if (!activityId) {
+        return res.status(400).json({message: "Informações não preenchidas corretamente."});
+    }
+
+    try {
+
+        const session = await sessionService.startSession(activityId, userId);
+        return res.status(201).json({message: "Sessão iniciada com sucesso.", session});
+    }
+
+    catch (error) {
+
+        console.error("Erro ao iniciar sessão: ", error);
+        return res.status(500).json({message: "Erro interno ao iniciar sessão."});
+    }
+
+}
+
+async function endSession(req, res) {
+    
+    const userId = req.user.userId;
+    const {sessionId} = req.body;
+
+    if (!sessionId) {
+        return res.status(400).json({message: "Informações não preenchidas corretamente."});
+    }
+
+    try {
+
+        const ending = await sessionService.endSession(sessionId, userId);
+        return res.status(200).json({message: "Sessão encerrada com sucesso.", ending});
+    }
+
+    catch (error) {
+
+        console.error("Erro ao terminar sessão: ", error);
+        return res.status(500).json({message: "Erro interno ao encerrar sessão."});
+    }
+}
+
+module.exports = { getActiveStudySession, startSession, endSession };

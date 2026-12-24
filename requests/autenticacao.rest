@@ -55,3 +55,23 @@ Content-Type: application/json
 {
     "activityId": "1"
 }
+
+### iniciar sessão
+POST {{baseURL}}/api/session/start
+Content-Type: application/json
+
+{
+    "activityId": 3,
+    "userId": 2
+}
+
+### ver sessão ativa
+GET {{baseURL}}/api/session/active
+
+### encerrar sessão
+PUT {{baseURL}}/api/session/end
+Content-Type: application/json
+
+{
+    "sessionId": 1
+}

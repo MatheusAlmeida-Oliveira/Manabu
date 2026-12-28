@@ -6,6 +6,14 @@ async function getActiveStudySession(userId) {
     return rows[0] || null;
 }
 
+async function getSessionsHistory(userId) {
+    
+    const [rows] = await db.execute(`SELECT s.id, s.activity_id, s.started_at, s.ended_at, s.duration_seconds, a.name AS activity_name
+        FROM study_sessions AS s LEFT JOIN activities AS a ON s.activity_id = a.id 
+        WHERE s.user_id=? AND s.ended_at IS NOT NULL ORDER BY s.started_at DESC`, [userId]);
+    return rows;
+}
+
 async function startSession(activityId, userId) {
     
     const [result] = await db.execute("INSERT INTO study_sessions (activity_id, user_id, started_at) VALUES (?, ?, NOW())", [activityId, userId]);
@@ -20,4 +28,6 @@ async function endSession(sessionId, userId) {
 }
 
 
-module.exports = { getActiveStudySession, startSession, endSession };
+
+
+module.exports = { getActiveStudySession, getSessionsHistory, startSession, endSession };

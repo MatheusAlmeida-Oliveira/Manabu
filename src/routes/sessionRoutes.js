@@ -6,6 +6,7 @@ const router = express.Router();
 router.get('/active', autenticacaoMiddleware, sessionController.getActiveStudySession);
 router.get('/history', autenticacaoMiddleware, sessionController.getSessionsHistory);
 router.get('/statistics', autenticacaoMiddleware, sessionController.getStatistics);
+router.get('/totaltime', autenticacaoMiddleware, sessionController.getTotalStudiedTime);
 router.post('/start', autenticacaoMiddleware, sessionController.startSession);
 router.put('/end', autenticacaoMiddleware, sessionController.endSession);
 

@@ -14,6 +14,13 @@ async function getSessionsHistory(userId) {
     return rows;
 }
 
+async function getTotalStudiedTime(userId) {
+
+    const [rows] = await db.execute(`SELECT SUM(s.duration_seconds) AS total_seconds
+        FROM study_sessions AS s WHERE s.user_id=? AND s.ended_at IS NOT NULL`, [userId]);
+    return rows[0] || null;
+}
+
 async function getStatistics(userId) {
     
     const [rows] = await db.execute(`SELECT a.name, SUM(s.duration_seconds) AS total_seconds
@@ -39,4 +46,4 @@ async function endSession(sessionId, userId) {
 
 
 
-module.exports = { getActiveStudySession, getSessionsHistory, getStatistics, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getStatistics, startSession, endSession };

@@ -81,3 +81,6 @@ GET {{baseURL}}/api/session/history
 
 ### ver estatísticas do user
 GET {{baseURL}}/api/session/statistics
+
+### ver tempo máximo estudado pelo user
+GET {{baseURL}}/api/session/totaltime

@@ -36,6 +36,24 @@ async function getSessionsHistory(req, res) {
     }
 }
 
+async function getTotalStudiedTime(req, res) {
+    
+    const userId = req.user.userId;
+
+    try {
+
+        const totaltime = await sessionService.getTotalStudiedTime(userId);
+        if (totaltime > 0) return res.status(200).json({message: "Tempo total estudado obtido com sucesso!", totaltime});
+        return res.status(200).json({message: "Usuário não possui nenhum tempo de estudo.", totaltime});
+    }
+
+    catch (error) {
+
+        console.error("Erro interno ao obter tempo total estudado: ", error);
+        return res.status(500).json({message: "Erro interno ao obter o tempo total estudado."});
+    }
+}
+
 async function getStatistics(req, res) {
     
     const userId = req.user.userId;
@@ -100,4 +118,4 @@ async function endSession(req, res) {
     }
 }
 
-module.exports = { getActiveStudySession, getSessionsHistory, getStatistics, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime ,getStatistics, startSession, endSession };

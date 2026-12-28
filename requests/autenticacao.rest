@@ -33,7 +33,7 @@ POST {{baseURL}}/api/activities/create
 Content-Type: application/json
 
 {
-    "name": "Matemática"
+    "name": "Ciências"
 }
 
 ### listar todas as atividades
@@ -61,7 +61,7 @@ POST {{baseURL}}/api/session/start
 Content-Type: application/json
 
 {
-    "activityId": 3,
+    "activityId": 4,
     "userId": 2
 }
 
@@ -73,8 +73,11 @@ PUT {{baseURL}}/api/session/end
 Content-Type: application/json
 
 {
-    "sessionId": 3
+    "sessionId": 4
 }
 
 ### ver historico de sessões
 GET {{baseURL}}/api/session/history
+
+### ver estatísticas do user
+GET {{baseURL}}/api/session/statistics

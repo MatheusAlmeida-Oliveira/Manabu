@@ -25,13 +25,33 @@ async function getSessionsHistory(req, res) {
     try {
 
         const sessions = await sessionService.getSessionsHistory(userId);
-        return res.status(200).json({message: "Histórico de sessões obtidos com sucesso!", sessions});
+        if (sessions.length > 0) return res.status(200).json({message: "Histórico de sessões obtidos com sucesso!", sessions});
+        return res.status(200).json({message: "Nenhuma sessão cadastrada encontrada.", sessions});
     }
 
     catch (error) {
 
         console.error("Erro interno ao obter histórico de sessões: ", error);
         return res.status(500).json({message: "Erro interno ao obter histórico de sessões do usuário."});
+    }
+}
+
+async function getStatistics(req, res) {
+    
+    const userId = req.user.userId;
+
+    try {
+
+        const statistics = await sessionService.getStatistics(userId);
+        if (statistics.length > 0) return res.status(200).json({message: "Estatísticas das sessões de estudo obtidas com sucesso!", statistics});
+        return res.status(200).json({message: "Nenhuma estatística de estudo encontrada.", statistics});
+    
+    }
+
+    catch (error) {
+
+        console.error("Erro interno ao obter estatísticas de estudo do usuário: ", error);
+        return res.status(500).json({message: "Erro interno ao obter estatísticas de estudos do usuário."});
     }
 }
 
@@ -80,4 +100,4 @@ async function endSession(req, res) {
     }
 }
 
-module.exports = { getActiveStudySession, getSessionsHistory, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getStatistics, startSession, endSession };

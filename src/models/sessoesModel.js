@@ -14,6 +14,15 @@ async function getSessionsHistory(userId) {
     return rows;
 }
 
+async function getStatistics(userId) {
+    
+    const [rows] = await db.execute(`SELECT a.name, SUM(s.duration_seconds) AS total_seconds
+        FROM study_sessions AS s INNER JOIN activities AS a ON s.activity_id = a.id
+        WHERE s.user_id=? AND s.ended_at IS NOT NULL
+        GROUP BY a.id, a.name`, [userId]);
+    return rows;
+}
+
 async function startSession(activityId, userId) {
     
     const [result] = await db.execute("INSERT INTO study_sessions (activity_id, user_id, started_at) VALUES (?, ?, NOW())", [activityId, userId]);
@@ -30,4 +39,4 @@ async function endSession(sessionId, userId) {
 
 
 
-module.exports = { getActiveStudySession, getSessionsHistory, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getStatistics, startSession, endSession };

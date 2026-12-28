@@ -11,6 +11,11 @@ async function getSessionsHistory(userId) {
     return await sessionModel.getSessionsHistory(userId);
 }
 
+async function getStatistics(userId) {
+    
+    return await sessionModel.getStatistics(userId);
+}
+
 async function startSession(activityId, userId) {
     
     if (!activityId) {
@@ -59,4 +64,4 @@ async function endSession(sessionId, userId) {
 
 }
 
-module.exports = { getActiveStudySession, getSessionsHistory, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getStatistics, startSession, endSession };

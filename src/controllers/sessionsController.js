@@ -18,6 +18,23 @@ async function getActiveStudySession(req, res) {
     
 }
 
+async function getSessionsHistory(req, res) {
+    
+    const userId = req.user.userId;
+
+    try {
+
+        const sessions = await sessionService.getSessionsHistory(userId);
+        return res.status(200).json({message: "Histórico de sessões obtidos com sucesso!", sessions});
+    }
+
+    catch (error) {
+
+        console.error("Erro interno ao obter histórico de sessões: ", error);
+        return res.status(500).json({message: "Erro interno ao obter histórico de sessões do usuário."});
+    }
+}
+
 async function startSession(req, res) {
     
     const userId = req.user.userId;
@@ -63,4 +80,4 @@ async function endSession(req, res) {
     }
 }
 
-module.exports = { getActiveStudySession, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, startSession, endSession };

@@ -4,6 +4,7 @@ const autenticacaoMiddleware = require('../middlewares/autenticacaoMiddleware')
 const router = express.Router();
 
 router.get('/active', autenticacaoMiddleware, sessionController.getActiveStudySession);
+router.get('/history', autenticacaoMiddleware, sessionController.getSessionsHistory);
 router.post('/start', autenticacaoMiddleware, sessionController.startSession);
 router.put('/end', autenticacaoMiddleware, sessionController.endSession);
 

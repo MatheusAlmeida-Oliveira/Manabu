@@ -8,6 +8,8 @@ router.get('/history', autenticacaoMiddleware, sessionController.getSessionsHist
 router.get('/statistics', autenticacaoMiddleware, sessionController.getStatistics);
 router.get('/totaltime', autenticacaoMiddleware, sessionController.getTotalStudiedTime);
 router.get('/totalsessions', autenticacaoMiddleware, sessionController.getTotalSessions);
+router.get('/average', autenticacaoMiddleware, sessionController.getAverageStudiedTime);
+router.get('/average-per-day', autenticacaoMiddleware, sessionController.getAverageStudiedTimePerDay);
 router.post('/start', autenticacaoMiddleware, sessionController.startSession);
 router.put('/end', autenticacaoMiddleware, sessionController.endSession);
 

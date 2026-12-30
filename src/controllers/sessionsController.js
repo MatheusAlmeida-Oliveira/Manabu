@@ -72,6 +72,45 @@ async function getTotalSessions(req, res) {
     }
 }
 
+async function getAverageStudiedTime(req, res) {
+    
+    const userId = req.user.userId;
+
+    try {
+
+        const media = await sessionService.getAverageStudiedTime(userId);
+        if (media > 0) return res.status(200).json({message: "Tempo médio de estudo do usuário obtido com sucesso!", media});
+        return res.status(200).json({message: "O usuário não estudou nenhuma vez durante a semana.", media});
+    }
+
+    catch (error) {
+
+        console.error("Erro interno ao obter a média de estudos: ", error);
+        return res.status(500).json({message: "Erro interno ao obter média de estudos."});
+    }
+}
+
+
+async function getAverageStudiedTimePerDay(req, res) {
+    
+    const userId = req.user.userId;
+
+    try {
+
+        const mediaPDia = await sessionService.getAverageStudiedTimePerDay(userId);
+        if (mediaPDia > 0) return res.status(200).json({message: "Tempo médio de estudo do usuário na semana obtido com sucesso!", mediaPDia});
+        return res.status(200).json({message: "O usuário não estudou nenhuma vez durante a semana.", mediaPDia});
+    }
+
+    catch (error) {
+
+        console.error("Erro interno ao obter a média de estudos: ", error);
+        return res.status(500).json({message: "Erro interno ao obter média de estudos."});
+    }
+}
+
+
+
 async function getStatistics(req, res) {
     
     const userId = req.user.userId;
@@ -136,4 +175,5 @@ async function endSession(req, res) {
     }
 }
 
-module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, getStatistics, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, getStatistics,
+    getAverageStudiedTime, getAverageStudiedTimePerDay, startSession, endSession };

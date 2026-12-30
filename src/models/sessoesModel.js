@@ -28,6 +28,25 @@ async function getTotalSessions(userId) {
     return rows[0];
 }
 
+async function get7StudiedDays(userId) {
+    
+    const [rows] = await db.execute(`SELECT COUNT(DISTINCT DATE(s.started_at)) AS studied_days
+        FROM study_sessions AS s WHERE s.user_id=? and s.ended_at IS NOT NULL
+        AND s.started_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+        AND s.started_at < CURDATE() + INTERVAL 1 DAY`, [userId]);
+    return rows[0];
+}
+
+async function get7StudiedTime(userId) {
+    
+    const [rows] = await db.execute(`SELECT SUM(s.duration_seconds) AS total_seconds
+        FROM study_sessions AS s WHERE s.user_id=? AND s.ended_at IS NOT NULL
+        AND s.started_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+        AND s.started_at < CURDATE() + INTERVAL 1 DAY`, [userId]);
+
+    return rows[0];
+}
+
 async function getStatistics(userId) {
     
     const [rows] = await db.execute(`SELECT a.name, SUM(s.duration_seconds) AS total_seconds
@@ -53,4 +72,5 @@ async function endSession(sessionId, userId) {
 
 
 
-module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, getStatistics, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, get7StudiedDays,
+     get7StudiedTime, getStatistics, startSession, endSession };

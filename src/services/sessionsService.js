@@ -23,6 +23,28 @@ async function getTotalSessions(userId) {
     return totalsessions;
 }
 
+async function get7DayStudyData(userId) {
+    
+    const studied_days = Number((await sessionModel.get7StudiedDays(userId)).studied_days);
+    const studied_time = Number((await sessionModel.get7StudiedTime(userId)).total_seconds);
+    return {studied_days, studied_time};
+}
+
+async function getAverageStudiedTime(userId) {
+    
+    const studied_date = await get7DayStudyData(userId);
+    if (studied_date.studied_days === 0) return 0;
+
+    return studied_date.studied_time / studied_date.studied_days;
+}
+
+async function getAverageStudiedTimePerDay(userId) {
+    
+    const studied_date = await get7DayStudyData(userId);
+
+    return studied_date.studied_time / 7;
+}
+
 async function getStatistics(userId) {
     
     return await sessionModel.getStatistics(userId);
@@ -76,4 +98,5 @@ async function endSession(sessionId, userId) {
 
 }
 
-module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, getStatistics, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, get7DayStudyData, getAverageStudiedTime
+     , getAverageStudiedTimePerDay, getStatistics, startSession, endSession };

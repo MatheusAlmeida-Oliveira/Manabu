@@ -87,3 +87,9 @@ GET {{baseURL}}/api/session/totaltime
 
 ### ver total de sessões do user
 GET {{baseURL}}/api/session/totalsessions
+
+### ver a média de estudo dos dias estudados pelo user
+GET {{baseURL}}/api/session/average
+
+### ver a média de estudo da semana do user
+GET {{baseURL}}/api/session/average-per-day

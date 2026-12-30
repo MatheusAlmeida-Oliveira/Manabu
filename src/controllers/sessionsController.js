@@ -54,6 +54,24 @@ async function getTotalStudiedTime(req, res) {
     }
 }
 
+async function getTotalSessions(req, res) {
+    
+    const userId = req.user.userId;
+
+    try {
+
+        const totalsessions = await sessionService.getTotalSessions(userId);
+        if (totalsessions > 0) return res.status(200).json({message: "Total de sessões do usuário obtidas com sucesso!", totalsessions});
+        return res.status(200).json({message: "Usuário não possui nenhuma sessão cadastrada,", totalsessions});
+    }
+
+    catch (error) {
+
+        console.error("Erro interno ao obter o número de sessões: ", error);
+        return res.status(500).json({message: "Erro interno ao obter sessões."});
+    }
+}
+
 async function getStatistics(req, res) {
     
     const userId = req.user.userId;
@@ -118,4 +136,4 @@ async function endSession(req, res) {
     }
 }
 
-module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime ,getStatistics, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, getStatistics, startSession, endSession };

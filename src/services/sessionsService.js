@@ -17,6 +17,12 @@ async function getTotalStudiedTime(userId) {
     return time;
 }
 
+async function getTotalSessions(userId) {
+    
+    const totalsessions = Number((await sessionModel.getTotalSessions(userId)).total_sessions);
+    return totalsessions;
+}
+
 async function getStatistics(userId) {
     
     return await sessionModel.getStatistics(userId);
@@ -70,4 +76,4 @@ async function endSession(sessionId, userId) {
 
 }
 
-module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime , getStatistics, startSession, endSession };
+module.exports = { getActiveStudySession, getSessionsHistory, getTotalStudiedTime, getTotalSessions, getStatistics, startSession, endSession };

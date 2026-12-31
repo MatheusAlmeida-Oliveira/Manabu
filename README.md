@@ -8,9 +8,11 @@ A proposta surgiu da vontade de desenvolver uma alternativa web a aplicativos de
 
 ## Status do projeto
 
-O Manabu está em desenvolvimento. Atualmente, o foco está na construção da estrutura do backend e na configuração inicial do servidor.
+O Manabu está em desenvolvimento.
 
-Novas funcionalidades serão implementadas gradualmente.
+Atualmente, o backend já possui uma estrutura organizada em camadas e funcionalidades de autenticação, gerenciamento de atividades e registro de sessões de estudo.
+
+O frontend está sendo desenvolvido com React e Vite, com foco na construção da interface e integração com a API.
 
 ## Objetivos
 
@@ -20,41 +22,48 @@ Novas funcionalidades serão implementadas gradualmente.
 - Visualizar estatísticas e histórico de produtividade.
 - Oferecer uma experiência acessível diretamente pelo navegador.
 
-## Funcionalidades planejadas
-
-- [ ] Cadastro e autenticação de usuários.
-- [ ] Gerenciamento de atividades de estudo.
-- [ ] Cronômetro para sessões de estudo.
-- [ ] Histórico de sessões.
-- [ ] Dashboard com estatísticas de produtividade.
-- [ ] Grupos de estudo e funcionalidades sociais (versões futuras).
-
 ## Tecnologias
 
 **Backend**
 - Node.js
 - Express
 - MariaDB
-- JWT
+- mysql2
+- JWT (jsonwebtoken)
 - bcryptjs
 
 **Frontend**
+- React
+- Vite
+- JavaScript
 - HTML5
 - CSS3
-- JavaScript
 
 **Ferramentas**
 - Git e GitHub
 - npm
+- Visual Studio Code
+- REST Client
 
 ## Estrutura do projeto
 
 ```text
 Manabu/
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   └── package.json
 ├── public/
 │   ├── css/
 │   ├── js/
-│   └── pages/
+│   ├── pages/
+│   └── index.html
 ├── src/
 │   ├── config/
 │   ├── controllers/
@@ -75,4 +84,3 @@ Manabu/
 Desenvolvido por [Matheus Almeida](https://github.com/MatheusAlmeida-Oliveira), estudante de Engenharia de Software na Universidade Federal do Ceará (UFC).
 
 ---
-

@@ -1,0 +1,72 @@
+.study-card {
+    background-color: #0e121d;
+    border: 1px solid #2b303b;
+    border-radius: 12px;
+    padding: 20px;
+
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.study-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+}
+
+.study-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    border: 1px solid #2b303b;
+    border-radius: 8px;
+    padding: 12px;
+    background-color: #171e2b;
+}
+
+.stat-title {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.stat-value {
+    color: #e2e8f0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.start {
+    width: 100%;
+    background-color: #60a5fa;
+    color: #0e121d;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.start:hover {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.study-details.expanded {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.study-details-inner {
+    overflow: hidden;
+}

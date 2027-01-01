@@ -34,3 +34,9 @@ section h2 {
 section p {
   color: #9ca3af;
 }
+
+.study-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+}

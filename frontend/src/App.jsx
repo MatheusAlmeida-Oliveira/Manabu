@@ -1,4 +1,3 @@
-
 import './App.css'
 import StudyCard from './components/StudyCards'
 
@@ -16,9 +15,15 @@ function App() {
         <h2> Bem-vindo ao Manabu!</h2>
         <p> Organize seus estudos, acompanhe seu progresso e cumpra suas metas!</p>
 
-        <StudyCard name= "Matemática" />
-        <StudyCard name= "História" />
-        <StudyCard name= "Programação" />
+      <div className="study-list">
+        <StudyCard name= "Matemática" status= "Ativo" time="2h20" frequency="3 days"/>
+        <StudyCard name= "História" color= "red" status="Concluído"/>
+        <StudyCard name= "Programação" color="green" />
+        <StudyCard name= "Português" color="yellow" />
+        <StudyCard name= "Chines" color="orange" />
+        <StudyCard name= "Redação" color="purple" />
+      </div>
+
     </section>
 
     </main>
